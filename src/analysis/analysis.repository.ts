@@ -21,7 +21,7 @@ export class AnalysisRepository {
 
   /** Persists the analysis and one row per comment atomically. */
   async create(input: CreateAnalysisInput): Promise<AnalysisRow> {
-    return this.db.transaction(async (tx) => {
+    return await this.db.transaction(async (tx) => {
       const [row] = await tx
         .insert(analyses)
         .values({
