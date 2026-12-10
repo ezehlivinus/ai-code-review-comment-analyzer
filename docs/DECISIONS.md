@@ -18,3 +18,4 @@ Add new entries at the end. To change a decision, mark the old one superseded in
 14. **Time cut (~20 min left)**: Tasks 4 and 5 are merged. Idempotency, Swagger, the API Dockerfile and JWT are deferred to Stretch in TASKS.md.
 15. **Rules matching**: keywords match whole words, case-insensitively, and treat space, `-` and `_` the same. Optional raw regex patterns are also allowed. The rules file path comes from `RULES_FILE`.
 16. **Idempotency scope**: `scope: false` (one shared key namespace) because there is no auth yet. Switch to `req.user.id` when JWT lands. The key is optional so existing clients keep working.
+17. **Swagger**: request schemas are generated from the zod schemas (zod 4.6 Standard JSON Schema), with no converter or duplicate DTOs. Docs are not mounted in production. The `@scarf/scarf` analytics postinstall is denied in `pnpm-workspace.yaml`.

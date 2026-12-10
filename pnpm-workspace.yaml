@@ -1,0 +1,3 @@
+allowBuilds:
+  # swagger-ui-dist's usage-analytics postinstall; not needed
+  '@scarf/scarf': false

@@ -20,6 +20,7 @@ curl -X POST localhost:3000/analyze -H 'Content-Type: application/json' -d @samp
 ```
 
 ## API
+Interactive docs are at **http://localhost:3000/docs** (OpenAPI JSON at `/docs-json`). They are generated from the zod schemas and are not served when `NODE_ENV=production`.
 
 ### `POST /analyze`
 | Field | Type | Rules |
@@ -111,7 +112,6 @@ pnpm test       # unit tests from the scaffold task
 ```
 
 ## Not yet implemented (planned, see [TASKS.md](TASKS.md))
-- Swagger at `/docs`
 - An API Dockerfile and an `api` service in Compose (currently Compose runs only Postgres)
 - JWT authentication (bonus)
 - Batch JSON upload (bonus)
