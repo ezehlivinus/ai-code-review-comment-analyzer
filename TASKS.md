@@ -14,7 +14,7 @@
 ## Stretch (if time remains, in order)
 1. [x] Idempotency-Key on `POST /analyze` (`@nestjs/idempotency` + Drizzle store), `task/07-idempotency`
 2. [x] Swagger `/docs`, `task/08-swagger`
-3. API Dockerfile + `api` service in Compose
+3. [x] API Dockerfile + `api` service in Compose, `task/09-docker`
 4. JWT auth (`POST /auth/token`, global guard)
 
 Out of scope: batch upload, `@nestjs/resilience`, `@nestjs/locks`.

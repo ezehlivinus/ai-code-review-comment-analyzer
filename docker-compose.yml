@@ -1,10 +1,15 @@
+x-db-env: &db-env
+  POSTGRES_USER: ${DB_USER:-analyzer}
+  POSTGRES_PASSWORD: ${DB_PASSWORD:-analyzer}
+  POSTGRES_DB: ${DB_NAME:-analyzer}
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://${DB_USER:-analyzer}:${DB_PASSWORD:-analyzer}@db:5432/${DB_NAME:-analyzer}
+
 services:
   db:
     image: postgres:18-alpine
-    environment:
-      POSTGRES_USER: ${DB_USER:-analyzer}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-analyzer}
-      POSTGRES_DB: ${DB_NAME:-analyzer}
+    environment: *db-env
     ports:
       - '${DB_PORT:-5433}:5432'
     volumes:
@@ -14,6 +19,29 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # One-shot release step: applies drizzle/ migrations, then exits.
+  migrate:
+    build: .
+    image: ai-code-review-comment-analyzer
+    command: ['node', 'dist/database/migrate.js']
+    environment: *app-env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    image: ai-code-review-comment-analyzer
+    environment:
+      <<: *app-env
+      NODE_ENV: ${API_NODE_ENV:-production}
+    ports:
+      - '${API_PORT:-3000}:3000'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
 
 volumes:
   pgdata:

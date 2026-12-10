@@ -14,6 +14,12 @@ pnpm db:migrate               # apply drizzle/ migrations
 pnpm start:dev                # http://localhost:3000
 ```
 
+**Or run everything in Docker** (Postgres, migrations, API):
+```bash
+cp .env.example .env          # optional: API_PORT, DB_PORT, API_NODE_ENV=development to enable /docs
+docker compose up -d --build  # db → migrate (one-shot) → api on localhost:${API_PORT:-3000}
+```
+
 Try it:
 ```bash
 curl -X POST localhost:3000/analyze -H 'Content-Type: application/json' -d @samples/analyze.json
@@ -112,6 +118,5 @@ pnpm test       # unit tests from the scaffold task
 ```
 
 ## Not yet implemented (planned, see [TASKS.md](TASKS.md))
-- An API Dockerfile and an `api` service in Compose (currently Compose runs only Postgres)
 - JWT authentication (bonus)
 - Batch JSON upload (bonus)
