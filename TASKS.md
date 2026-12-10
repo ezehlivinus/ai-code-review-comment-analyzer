@@ -5,7 +5,7 @@
 | # | Status | Branch | Scope | Verify |
 |---|---|---|---|---|
 | 0 | [x] | `task/00-docs-setup` | git, docs, `.claude` agents/skills/settings | Review files |
-| 1 | [ ] | `task/01-scaffold` | Nest app, zod env config, global StandardSchema pipe + error filter, shutdown hooks, `/health/live`, Compose Postgres | `curl /health/live` → 200 |
+| 1 | [x] | `task/01-scaffold` | Nest app, zod env config, global StandardSchema pipe + error filter, shutdown hooks, `/health/live`, Compose Postgres | `curl /health/live` → 200 |
 | 2 | [ ] | `task/02-database` | `@nestjs/drizzle`, schema (`analyses`, `analysis_comments`), migration, repository, `/health/ready` | `\d` in psql; ready → 200, then 503 with the DB stopped |
 | 3 | [ ] | `task/03-classifier` | `config/classification-rules.yaml`, zod rules loader, pure classifier, unit tests | `pnpm test`; bad YAML fails boot |
 | 4 | [ ] | `task/04-analyze` | `POST /analyze` (CQRS command, transactional persist), e2e tests | curl → grouped result + DB rows; bad input → 400 |

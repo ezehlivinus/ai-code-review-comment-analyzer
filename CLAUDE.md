@@ -11,13 +11,16 @@ NestJS 12 · TypeScript · pnpm · Node 24 · Postgres 18 (Compose) · Drizzle v
 - Use the latest package versions. Record any pin in DECISIONS.md.
 - Validate all external input (HTTP, env, rule file) with zod.
 - Controllers only dispatch commands/queries. The classifier stays pure.
+- Tests: integration and e2e only (`test/`). No new unit tests.
 - Keep docs short. Update TASKS.md and DECISIONS.md in the same task.
 
 ## Commands
 ```
-docker compose up -d db && pnpm db:migrate && pnpm start:dev
+cp .env.example .env                 # set DB_PORT to a free host port
+docker compose up -d db && pnpm start:dev
 pnpm lint && pnpm build && pnpm test && pnpm test:e2e
 ```
+ESM project: relative imports end in `.js`; tests use Vitest (`vi.fn()`). Nest docs index: https://docs.nestjs.com/llms.txt
 
 ## Models
 Opus (main) plans, writes core code, reviews. `test-writer` (Sonnet) writes tests. `haiku-helper` and `/commit` (Haiku) do lookups, doc updates, commits.
