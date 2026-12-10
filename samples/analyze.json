@@ -1,0 +1,13 @@
+{
+  "code_snippet": "async function transfer(req) {\n  const acct = await db.query(`SELECT * FROM accounts WHERE id = ${req.params.id}`);\n  if (acct.balance >= req.body.amount) {\n    await db.query('UPDATE accounts SET balance = balance - $1 WHERE id = $2', [req.body.amount, acct.id]);\n    await payments.send(req.body.to, req.body.amount);\n  }\n}",
+  "comments": [
+    "The balance check and the update are not atomic; two concurrent transfers can overdraw the account (race condition). Use SELECT ... FOR UPDATE or a transaction.",
+    "If payments.send fails after the debit, the money is lost. Wrap this in a transaction or add a compensating rollback.",
+    "Retrying this endpoint will send the payment twice; it should be idempotent (accept an idempotency key).",
+    "The account id is interpolated into SQL — this is a SQL injection vulnerability. Use a parameterized query.",
+    "There is no authorization check that the account belongs to the requesting user, so anyone can move another customer's money.",
+    "Accounts are not scoped by tenant_id, which breaks data isolation between customers.",
+    "Consider extracting the transfer logic into a service class for readability.",
+    "Nit: `acct` could be named `account`."
+  ]
+}
