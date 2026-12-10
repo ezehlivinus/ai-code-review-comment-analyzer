@@ -1,5 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, Post } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
+import { Idempotent } from '@nestjs/idempotency';
 import type { AnalysisResponse } from './analysis.mapper.js';
 import { AnalyzeCommentsCommand } from './commands/analyze-comments.command.js';
 import {
@@ -18,6 +19,7 @@ export class AnalysisController {
 
   @Post('analyze')
   @HttpCode(201)
+  @Idempotent() // optional Idempotency-Key header; retries replay the stored result
   async analyze(
     @Body({ schema: analyzeSchema }) body: AnalyzeDto,
   ): Promise<AnalysisResponse> {

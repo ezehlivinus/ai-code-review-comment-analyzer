@@ -48,6 +48,15 @@ Unknown fields are rejected. The JSON body is limited to 1 MB. A successful call
 ```
 `index` is the comment's position in the submitted array, and `matched_rules` explains why it was put in that group.
 
+**Retries (optional `Idempotency-Key` header)** ([`@nestjs/idempotency`](https://docs.nestjs.com/reliability/idempotency), stored in Postgres):
+- Repeating a request with the same key returns the stored response with `Idempotent-Replayed: true` and creates no new analysis.
+- Reusing a key with a different body returns **422** `IDEMPOTENCY_KEY_REUSED`.
+- Reusing a key while the first request is still running returns **409** `IDEMPOTENCY_KEY_IN_USE`.
+- Keys are kept for 24h.
+```bash
+curl -X POST localhost:3000/analyze -H 'Content-Type: application/json' -H 'Idempotency-Key: 7d1f…' -d @samples/analyze.json
+```
+
 ### `GET /analyses/{id}`
 Returns the stored analysis in the same shape. Returns **404** if the id is unknown and **400** if it is not a UUID.
 
@@ -86,6 +95,7 @@ How comments are classified:
 ## Database
 The schema is defined in [src/database/schema.ts](src/database/schema.ts), and the migrations are in [drizzle/](drizzle).
 - `analyses` stores `id`, `code_snippet`, `comments` (jsonb), `result` (jsonb, the grouped response) and `created_at`.
+- `idempotency_keys` holds the records for the `Idempotency-Key` header.
 - `analysis_comments` holds one row per comment: `analysis_id` (FK, cascade delete), `position`, `text`, `category` (enum `comment_category`) and `matched_rules`.
 
 An analysis and all its comment rows are written in a single transaction.
@@ -101,7 +111,6 @@ pnpm test       # unit tests from the scaffold task
 ```
 
 ## Not yet implemented (planned, see [TASKS.md](TASKS.md))
-- `Idempotency-Key` support on `POST /analyze` (`@nestjs/idempotency`)
 - Swagger at `/docs`
 - An API Dockerfile and an `api` service in Compose (currently Compose runs only Postgres)
 - JWT authentication (bonus)

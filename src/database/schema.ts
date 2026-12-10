@@ -1,6 +1,9 @@
+import type { IdempotencyStoredPayload } from '@nestjs/idempotency';
 import {
+  bigint,
   index,
   integer,
+  json,
   jsonb,
   pgEnum,
   pgTable,
@@ -50,6 +53,24 @@ export const analysisComments = pgTable(
       t.position,
     ),
   ],
+);
+
+/** Idempotency records for `@Idempotent()` routes (docs.nestjs.com/reliability/idempotency). */
+export const idempotencyKeys = pgTable(
+  'idempotency_keys',
+  {
+    // SHA-256 of the record key: keys can be longer than an index entry allows.
+    keyHash: text('key_hash').primaryKey(),
+    key: text('key').notNull(),
+    fingerprint: text('fingerprint').notNull(),
+    // The attempt holding the lock; null once the record is completed.
+    owner: text('owner'),
+    // null while in flight. json, not jsonb: jsonb rejects "\u0000" in strings.
+    response: json('response').$type<IdempotencyStoredPayload>(),
+    // Epoch milliseconds.
+    expiresAt: bigint('expires_at', { mode: 'number' }).notNull(),
+  },
+  (t) => [index('idempotency_keys_expires_at_idx').on(t.expiresAt)],
 );
 
 export type AnalysisRow = typeof analyses.$inferSelect;
