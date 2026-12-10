@@ -4,12 +4,16 @@ import { APP_FILTER, APP_PIPE } from '@nestjs/core';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import { validationExceptionFactory } from './common/validation/validation-exception.factory.js';
 import { envSchema } from './common/config/env.schema.js';
+import { AnalysisModule } from './analysis/analysis.module.js';
+import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validationSchema: envSchema }),
+    DatabaseModule,
     HealthModule,
+    AnalysisModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: AllExceptionsFilter },

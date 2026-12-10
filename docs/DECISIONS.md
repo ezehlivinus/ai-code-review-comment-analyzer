@@ -14,3 +14,4 @@ Add new entries at the end. To change a decision, mark the old one superseded in
 10. **Git**: branch per task, merged `--no-ff` after approval.
 11. **Scaffold defaults**: Nest CLI 12 gives ESM, Vitest (upgraded to 5.x), oxlint and TypeScript 6. TS 6 stays because the CLI pins it. The `@nestjs/observe` SaaS telemetry it adds is removed.
 12. **Compose ports**: the DB host port is `${DB_PORT:-5433}`, which `.env` can override, to avoid clashing with a local Postgres.
+13. **Naming**: DB tables and columns are snake_case. TS keys are camelCase, mapped with explicit column names (e.g. `codeSnippet: text('code_snippet')`).

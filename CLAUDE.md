@@ -17,7 +17,8 @@ NestJS 12 · TypeScript · pnpm · Node 24 · Postgres 18 (Compose) · Drizzle v
 ## Commands
 ```
 cp .env.example .env                 # set DB_PORT to a free host port
-docker compose up -d db && pnpm start:dev
+docker compose up -d db && pnpm db:migrate && pnpm start:dev
+pnpm db:generate                     # after editing src/database/schema.ts
 pnpm lint && pnpm build && pnpm test && pnpm test:e2e
 ```
 ESM project: relative imports end in `.js`; tests use Vitest (`vi.fn()`). Nest docs index: https://docs.nestjs.com/llms.txt
