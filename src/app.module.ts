@@ -8,6 +8,7 @@ import { envSchema } from './common/config/env.schema.js';
 import { AnalysisModule } from './analysis/analysis.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
+import { IdempotencyModule } from './idempotency/idempotency.module.js';
 import { RulesModule } from './rules/rules.module.js';
 
 @Module({
@@ -16,6 +17,7 @@ import { RulesModule } from './rules/rules.module.js';
     CqrsModule.forRoot(),
     DatabaseModule,
     RulesModule,
+    IdempotencyModule,
     HealthModule,
     AnalysisModule,
   ],

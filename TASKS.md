@@ -12,7 +12,7 @@
 | 6 | [x] | `task/06-readme` | README: setup, endpoints, samples, rule format | README flow works |
 
 ## Stretch (if time remains, in order)
-1. Idempotency-Key on `POST /analyze` (`@nestjs/idempotency` + Drizzle store)
+1. [x] Idempotency-Key on `POST /analyze` (`@nestjs/idempotency` + Drizzle store), `task/07-idempotency`
 2. Swagger `/docs`
 3. API Dockerfile + `api` service in Compose
 4. JWT auth (`POST /auth/token`, global guard)
