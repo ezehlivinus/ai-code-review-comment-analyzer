@@ -15,3 +15,5 @@ Add new entries at the end. To change a decision, mark the old one superseded in
 11. **Scaffold defaults**: Nest CLI 12 gives ESM, Vitest (upgraded to 5.x), oxlint and TypeScript 6. TS 6 stays because the CLI pins it. The `@nestjs/observe` SaaS telemetry it adds is removed.
 12. **Compose ports**: the DB host port is `${DB_PORT:-5433}`, which `.env` can override, to avoid clashing with a local Postgres.
 13. **Naming**: DB tables and columns are snake_case. TS keys are camelCase, mapped with explicit column names (e.g. `codeSnippet: text('code_snippet')`).
+14. **Time cut (~20 min left)**: Tasks 4 and 5 are merged. Idempotency, Swagger, the API Dockerfile and JWT are deferred to Stretch in TASKS.md.
+15. **Rules matching**: keywords match whole words, case-insensitively, and treat space, `-` and `_` the same. Optional raw regex patterns are also allowed. The rules file path comes from `RULES_FILE`.

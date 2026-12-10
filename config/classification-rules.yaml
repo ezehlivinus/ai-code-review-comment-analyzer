@@ -1,0 +1,52 @@
+# Keyword/regex rules that classify review comments.
+# keywords: case-insensitive, whole-word; spaces also match "-" or "_".
+# patterns: optional raw regexes (case-insensitive).
+# Score per category = sum of matched rule weights; highest wins; security wins ties.
+version: 1
+categories:
+  reliability:
+    - id: race-condition
+      weight: 3
+      keywords: [race condition, data race, racy, toctou, check-then-act, lost update]
+    - id: concurrency
+      weight: 2
+      keywords: [concurrent, concurrently, concurrency, thread safe, thread-safety, parallel requests, simultaneous, atomic, atomically, non-atomic]
+    - id: locking
+      weight: 3
+      keywords: [lock, locks, locking, mutex, semaphore, deadlock, distributed lock, optimistic locking, pessimistic locking, select for update, lock contention]
+    - id: idempotency
+      weight: 3
+      keywords: [idempotent, idempotency, idempotency key, duplicate request, duplicate requests, double charge, double submit, exactly once, at least once, deduplicate, deduplication]
+    - id: retries
+      weight: 2
+      keywords: [retry, retries, retried, retrying, backoff, exponential backoff, jitter, dead letter queue]
+    - id: timeouts
+      weight: 2
+      keywords: [timeout, timeouts, circuit breaker, hang indefinitely, unbounded wait]
+    - id: transactions
+      weight: 2
+      keywords: [transaction, transactions, transactional, rollback, partial failure, isolation level, inconsistent state, eventual consistency]
+
+  security:
+    - id: access-control
+      weight: 3
+      keywords: [authorization, authorize, authorized, unauthorized, access control, permission, permissions, rbac, role based, role check, privilege escalation, idor, admin only, ownership check]
+    - id: authentication
+      weight: 2
+      keywords: [authentication, authenticate, unauthenticated, jwt, session token, credentials, password, passwords]
+    - id: data-isolation
+      weight: 3
+      keywords: [tenant, tenants, multi tenant, cross tenant, tenant id, data isolation, row level security, other customers, another user's]
+    - id: data-leakage
+      weight: 3
+      keywords: [pii, sensitive data, data leak, leak, leaks, leakage, exposes, exposed, customer data, personal data, gdpr]
+    - id: encryption
+      weight: 2
+      keywords: [encrypt, encrypted, encryption, decrypt, plaintext, plain text, tls, https, hashing, hashed, bcrypt, at rest, in transit]
+    - id: injection
+      weight: 3
+      keywords: [sql injection, injection, xss, csrf, ssrf, path traversal, sanitize, sanitized, unsanitized, parameterized query, escape user input]
+      patterns: ['string concatenation .* (query|sql)']
+    - id: secrets
+      weight: 3
+      keywords: [hardcoded secret, hard coded secret, api key, secret key, private key, hardcoded credentials, secrets]
