@@ -7,11 +7,13 @@ import { envSchema } from './common/config/env.schema.js';
 import { AnalysisModule } from './analysis/analysis.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
+import { RulesModule } from './rules/rules.module.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validationSchema: envSchema }),
     DatabaseModule,
+    RulesModule,
     HealthModule,
     AnalysisModule,
   ],
